@@ -3,7 +3,7 @@
    ------------------------------------------------------------
    Fires automatically when ANY Netlify Form on the site is
    submitted. For the "newsletter" form we send a welcome email
-   via Resend containing the WELCOME10 discount code.
+   via Resend containing the short welcome note, and add them to the Resend newsletter list.
 
    Required env var (Netlify → Site config → Environment vars):
      RESEND_API_KEY   — from https://resend.com/api-keys
@@ -14,7 +14,7 @@
 
 const SENDER  = 'Zen Bros Breaks <noreply@zenbrosbreaks.com>';
 const REPLY   = '';                       // optional: set to a real inbox if you want replies
-const CODE    = 'WELCOME10';
+const DEFAULT_AUDIENCE = '46bf7b2b-dcba-4f41-b2e1-a486acfda0c6';   // Resend audience "General" (the newsletter list)
 const SHOP    = 'https://zenbrosbreaks.com';
 
 exports.handler = async function (event) {
@@ -44,7 +44,7 @@ exports.handler = async function (event) {
   const message = {
     from:    SENDER,
     to:      [email],
-    subject: 'Welcome — here’s 10% off your first break',
+    subject: 'Welcome to the ZenBros list',
     html:    htmlBody(),
     text:    textBody()
   };
@@ -59,17 +59,17 @@ exports.handler = async function (event) {
     if (!res.ok) {
       const txt = await res.text().catch(function () { return ''; });
       console.error('[welcome-email] Resend rejected', res.status, txt);
-      return ok('Resend error (logged)');
+      /* keep going: still add them to the list */
     }
     console.log('[welcome-email] Sent to', email);
   } catch (err) {
     console.error('[welcome-email] Send threw:', err && err.message);
-    return ok('Send failed (logged)');
+    /* keep going: still add them to the list */
   }
 
   // Best-effort sync to the Resend Audience used for broadcasts.
   // Set RESEND_AUDIENCE_ID in Netlify env vars to enable; safe to skip otherwise.
-  const audienceId = process.env.RESEND_AUDIENCE_ID;
+  const audienceId = process.env.RESEND_AUDIENCE_ID || DEFAULT_AUDIENCE;
   if (audienceId) {
     try {
       const ares = await fetch('https://api.resend.com/audiences/' + audienceId + '/contacts', {
@@ -107,19 +107,14 @@ function htmlBody() {
 '      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.06);">',
 '        <tr><td style="padding:34px 32px 8px;">',
 '          <p style="margin:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#83858e;font-weight:700;">Zen Bros Breaks</p>',
-'          <h1 style="margin:14px 0 8px;font-size:24px;line-height:1.25;font-weight:800;color:#111;letter-spacing:-.01em;">10% off your first break.</h1>',
-'          <p style="margin:0;font-size:15px;line-height:1.55;color:#444;">Thanks for joining. Use the code below at checkout — it works once on your first order.</p>',
+'          <h1 style="margin:14px 0 8px;font-size:24px;line-height:1.25;font-weight:800;color:#111;letter-spacing:-.01em;">You’re on the list.</h1>',
+'          <p style="margin:0;font-size:15px;line-height:1.55;color:#444;">Thanks for joining. We’ll send shop news, trade nights and new breaks. No daily noise.</p>',
 '        </td></tr>',
-'        <tr><td align="center" style="padding:26px 32px 6px;">',
-'          <div style="display:inline-block;padding:18px 28px;border:1px dashed #0a84ff;border-radius:10px;background:#eaf3ff;">',
-'            <span style="font-family:\'SF Mono\',Menlo,Consolas,monospace;font-size:22px;font-weight:800;letter-spacing:.14em;color:#0a84ff;">' + CODE + '</span>',
-'          </div>',
-'        </td></tr>',
-'        <tr><td align="center" style="padding:20px 32px 30px;">',
-'          <a href="' + SHOP + '" style="display:inline-block;background:#0a84ff;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:13px 26px;border-radius:10px;">See available breaks →</a>',
+'        <tr><td align="center" style="padding:24px 32px 26px;">',
+'          <a href="' + SHOP + '" style="display:inline-block;background:#1b1a17;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:13px 26px;border-radius:10px;">Visit the site →</a>',
 '        </td></tr>',
 '        <tr><td style="padding:0 32px 28px;">',
-'          <p style="margin:0;font-size:13px;line-height:1.6;color:#555;">We’ll also drop you a heads-up before each break goes live. No daily noise.</p>',
+'          <p style="margin:0;font-size:13px;line-height:1.6;color:#555;">Come see us: 354 Park St, Moraga, CA. Wed–Sun, 1–7 PM.</p>',
 '        </td></tr>',
 '        <tr><td style="background:#f9f9fb;padding:18px 32px;border-top:1px solid #eaeaef;">',
 '          <p style="margin:0;font-size:11px;line-height:1.55;color:#888;">You’re getting this because you signed up at zenbrosbreaks.com. Don’t want these? Reply <strong>unsubscribe</strong> and we’ll remove you.</p>',
@@ -135,12 +130,12 @@ function textBody() {
   return [
     'Welcome to Zen Bros Breaks.',
     '',
-    'Here’s 10% off your first break: ' + CODE,
-    'Apply it at checkout — works once on your first order.',
+    'Thanks for joining the list. You’ll get shop news, trade nights and new breaks.',
+    'Visit us: 354 Park St, Moraga, CA. Wed–Sun, 1–7 PM.',
     '',
     'See available breaks: ' + SHOP,
     '',
-    'We’ll also drop you a heads-up before each break goes live.',
+    'No daily noise.',
     '',
     '— Zen Bros',
     '',

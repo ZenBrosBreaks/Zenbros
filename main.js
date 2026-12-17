@@ -288,11 +288,8 @@
       if (done) done.hidden = false;
     }
 
-    // Already on the list — show the confirmation instead of the form.
-    if (document.documentElement.classList.contains('zen-joined')) {
-      showDone();
-      return;
-    }
+    // The form always shows, even for someone who joined before on this
+    // device, so the signup is never missing from the page.
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
