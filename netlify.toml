@@ -46,3 +46,14 @@
   from = "/shipping"
   to = "/"
   status = 301
+
+# Breaks page retired: breaks happen on Whatnot
+[[redirects]]
+  from = "/breaks.html"
+  to = "https://www.whatnot.com/user/zenbrosbreaks"
+  status = 302
+
+[[redirects]]
+  from = "/breaks"
+  to = "https://www.whatnot.com/user/zenbrosbreaks"
+  status = 302
