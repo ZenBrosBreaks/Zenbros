@@ -284,10 +284,10 @@
   }
 
   function cartDrawerStyles(F) {
-    var T='#1b1a17', T2='#4f4b43', T3='#7c766a',
-        BG='#fdfaf3', BG2='#f6f1e7', BORDER='#d8cfbd';
+    var T='#1b1a17', T2='#48484a', T3='#77777a',
+        BG='#ffffff', BG2='#f3f3f1', BORDER='#d8d8d3';
     return {
-      cart:      { 'background-color': BG, 'font-family': F, 'color': T, 'box-shadow': '-20px 0 60px rgba(46,34,12,0.35)' },
+      cart:      { 'background-color': BG, 'font-family': F, 'color': T, 'box-shadow': '-20px 0 60px rgba(20,20,20,0.35)' },
       header:    { 'background-color': BG2, 'border-bottom': '1px solid ' + BORDER, 'padding-top': '20px', 'padding-bottom': '20px' },
       title:     { 'color': T, 'font-family': F, 'font-size': '16px', 'font-weight': '700', 'letter-spacing': '-0.005em' },
       close:     { 'color': T2, ':hover': { 'color': T } },
@@ -299,7 +299,7 @@
       currency:  { 'color': T, 'font-family': F },
       notice:    { 'color': T3, 'font-family': F, 'font-size': '11px', 'font-weight': '400' },
       button:    {
-        'background-color': '#1b1a17', 'color': '#fdfaf3', 'font-family': F, 'font-weight': '800',
+        'background-color': '#1b1a17', 'color': '#ffffff', 'font-family': F, 'font-weight': '800',
         'font-size': '13px', 'letter-spacing': '.04em', 'border-radius': '8px', 'padding': '14px 20px',
         ':hover': { 'background-color': '#17694a' }, ':focus': { 'background-color': '#17694a' }
       },
@@ -310,8 +310,8 @@
   }
 
   function lineItemStyles(F) {
-    var T='#1b1a17', T2='#4f4b43', T3='#7c766a',
-        SURFACE='#f0e9db', SURFACE2='#ffffff', BORDER='#d8cfbd';
+    var T='#1b1a17', T2='#48484a', T3='#77777a',
+        SURFACE='#eeeeeb', SURFACE2='#ffffff', BORDER='#d8d8d3';
     return {
       lineItem:      { 'background-color': 'transparent', 'border-bottom': '1px solid ' + BORDER, 'padding-top': '14px', 'padding-bottom': '14px', 'font-family': F },
       itemTitle:     { 'color': T, 'font-family': F, 'font-size': '14px', 'font-weight': '600', 'letter-spacing': '-0.005em', 'line-height': '1.35' },
@@ -337,7 +337,7 @@
         styles: {
           product: { 'display':'block', 'text-align':'right', 'max-width':'100%', 'margin':'0', 'padding':'0' },
           button: {
-            'background-color':'#1b1a17', 'color':'#fdfaf3', 'border-radius':'10px',
+            'background-color':'#1b1a17', 'color':'#ffffff', 'border-radius':'10px',
             'font-family': F, 'font-weight':'800', 'font-size':'14px', 'letter-spacing':'.01em',
             'padding':'14px 24px',
             'box-shadow':'0 8px 18px -10px rgba(23,22,19,0.7)',
@@ -419,14 +419,14 @@
     '#zen-clear-cart:hover{background:rgba(255,69,58,0.16) !important;border-color:rgba(214,64,43,0.5) !important;color:#b3261e !important;}',
     '.shopify-buy__quantity-container{',
       'display:inline-flex !important;align-items:center !important;',
-      'background:#ffffff !important;border:1px solid #d8cfbd !important;',
+      'background:#ffffff !important;border:1px solid #d8d8d3 !important;',
       'border-radius:999px !important;overflow:hidden !important;padding:0 !important;gap:0 !important;',
     '}',
     '.shopify-buy__quantity-decrement,.shopify-buy__quantity-increment{',
       'width:30px !important;height:30px !important;',
       'display:inline-flex !important;align-items:center !important;justify-content:center !important;',
       'background:transparent !important;border:none !important;cursor:pointer !important;',
-      'color:#4f4b43 !important;padding:0 !important;margin:0 !important;',
+      'color:#48484a !important;padding:0 !important;margin:0 !important;',
       'transition:color .15s, background .15s !important;',
     '}',
     '.shopify-buy__quantity-decrement:hover,.shopify-buy__quantity-increment:hover{',

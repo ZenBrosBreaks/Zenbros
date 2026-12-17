@@ -41,23 +41,23 @@ a { color: inherit; }
 
 :root {
   /* Paper (washi) — fallbacks under the video + solid UI like the drawer */
-  --bg:        #f6f1e7;
-  --bg-2:      #fbf8f1;
-  --surface:   #f0e9db;
-  --surface-2: #e5ddcc;
-  --border:    #d8cfbd;
+  --bg:        #f3f3f1;
+  --bg-2:      #fafaf9;
+  --surface:   #eeeeeb;
+  --surface-2: #e2e2de;
+  --border:    #d8d8d3;
 
   /* Sumi ink */
   --ink:       #1b1a17;
   --text:      #1b1a17;
-  --text-2:    #4f4b43;
-  --text-3:    #7c766a;
-  --paper:     #fdfaf3;
+  --text-2:    #48484a;
+  --text-3:    #77777a;
+  --paper:     #ffffff;
 
   /* Garden palette, pulled from the loop: pine, sky, sakura, lacquer */
   --accent:      #1f7a57;                          /* pine / matcha */
   --accent-2:    #17694a;
-  --accent-ink:  #fdfaf3;
+  --accent-ink:  #ffffff;
   --accent-soft: rgba(31,122,87,.11);
   --accent-line: rgba(31,122,87,.5);
   --sky:         #2b8fc4;
@@ -71,20 +71,20 @@ a { color: inherit; }
   --live: #e23b3b;
 
   /* Paper surfaces that sit over the garden */
-  --glass:      rgba(253, 250, 243, .93);
+  --glass:      rgba(255,255,255, .93);
   --glass-2:    rgba(255, 255, 255, .7);
   --glass-line: rgba(27, 26, 23, .13);
   --field:      rgba(255, 255, 255, .82);
   --tint:       rgba(27, 26, 23, .05);
 
   /* Depth */
-  --shadow-card: 0 1px 0 rgba(255,255,255,.7) inset, 0 24px 60px -30px rgba(46,34,12,.55), 0 2px 8px -2px rgba(46,34,12,.12);
+  --shadow-card: 0 1px 0 rgba(255,255,255,.7) inset, 0 24px 60px -30px rgba(20,20,20,.55), 0 2px 8px -2px rgba(20,20,20,.12);
   --shadow-btn:  0 8px 18px -10px rgba(23,22,19,.7);
-  --shadow-lift: 0 26px 50px -26px rgba(46,34,12,.6), 0 4px 12px -4px rgba(46,34,12,.16);
+  --shadow-lift: 0 26px 50px -26px rgba(20,20,20,.6), 0 4px 12px -4px rgba(20,20,20,.16);
 
   /* Type */
   --font-ui:    "Inter", system-ui, -apple-system, sans-serif;
-  --font-brush: "Zen Antique Soft", "Iowan Old Style", Georgia, serif;   /* headings + nav */
+  --font-brush: "Barlow Condensed", "Arial Narrow", "Inter", sans-serif;   /* headings + nav */
   --font-mark:  "Permanent Marker", "Inter", sans-serif;                 /* wordmark only */
 
   /* Geometry */
@@ -212,9 +212,9 @@ h1, h2 {
   /* No dark veil any more: the garden shows at full brightness.
      Only a soft warm haze low down, where the paper cards sit. */
   background: linear-gradient(180deg,
-    rgba(253,250,243,0) 0%,
-    rgba(253,250,243,0) 58%,
-    rgba(253,250,243,.22) 100%);
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0) 58%,
+    rgba(255,255,255,.22) 100%);
 }
 @media (prefers-reduced-motion: reduce) {
   .zen-bg video { display: none; }
@@ -267,7 +267,7 @@ h1, h2 {
   background: var(--paper);
   border: 1px solid var(--glass-line);
   border-radius: 999px;
-  box-shadow: 0 6px 16px -10px rgba(46,34,12,.6);
+  box-shadow: 0 6px 16px -10px rgba(20,20,20,.6);
 }
 
 
@@ -279,9 +279,9 @@ html.zen-joined .promo { display: none; }
 /* The one dark band on the page: an ink strip that anchors the top.
    Tokens are re-pointed locally so everything inside reads light-on-ink. */
 .promo {
-  --text: #fdfaf3; --text-2: #d9d3c5; --text-3: #a39d8f;
+  --text: #ffffff; --text-2: #d6d6d6; --text-3: #a0a0a0;
   --field: rgba(255,255,255,.1); --glass-line: rgba(255,255,255,.2);
-  --grad: #fdfaf3; --accent-ink: #1b1a17; --accent-2: #ffffff;
+  --grad: #ffffff; --accent-ink: #1b1a17; --accent-2: #ffffff;
   --accent: #f3b9c9; --accent-soft: rgba(243,185,201,.25);
   position: relative;
   background: var(--ink);
@@ -378,17 +378,17 @@ html.zen-joined .promo { display: none; }
   padding: 0 .7rem 0 1rem;
   display: flex; align-items: center; justify-content: space-between;
   gap: 1.25rem;
-  background: rgba(253,250,243,.9);
+  background: rgba(255,255,255,.9);
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   border: 1px solid var(--glass-line);
   border-radius: 18px;
-  box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 12px 30px -20px rgba(46,34,12,.55);
+  box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 12px 30px -20px rgba(20,20,20,.55);
   transition: background var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
 }
 .nav.scrolled .nav-row {
-  background: rgba(253,250,243,.97);
-  box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 18px 36px -20px rgba(46,34,12,.7);
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 18px 36px -20px rgba(20,20,20,.7);
 }
 
 .brand {
@@ -744,7 +744,7 @@ html.zen-joined .promo { display: none; }
   background: var(--paper);
   border: 1px solid var(--glass-line);
   border-radius: 50%;
-  box-shadow: 0 14px 26px -16px rgba(46,34,12,.7);
+  box-shadow: 0 14px 26px -16px rgba(20,20,20,.7);
   transform: rotate(6deg);
 }
 .go-mark img { width: 100%; height: 100%; object-fit: contain; }
@@ -1432,7 +1432,7 @@ a.go-fact:hover { border-color: var(--accent-line); transform: translateY(-2px);
    ============================================================ */
 /* Ink band to close the page (mirrors the strip at the top) */
 .footer {
-  --text: #fdfaf3; --text-2: #cfc9bb; --accent-2: #ffffff;
+  --text: #ffffff; --text-2: #cfcfcf; --accent-2: #ffffff;
   margin-top: 2.5rem;
   background: var(--ink);
   padding: 1.7rem 0;
@@ -1583,3 +1583,73 @@ body[data-overlay="cart"] .shopify-buy-frame--cart {
 
 /* Newsletter page signup (same form as the home hero) */
 .nl-join { max-width: 460px; border-top: 0; padding-top: 0; margin-top: 1.1rem; }
+
+/* ============================================================
+   LOOK v3 — clean white, bold condensed headings, logo-led hero
+   ============================================================ */
+h1, h2 {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  line-height: 1.02;
+}
+.panel h2 { font-size: clamp(1.9rem, 3.6vw, 2.5rem); margin-bottom: .7rem; }
+.page-hero h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); }
+.nav-links a {
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.nav-links a.active::after { background: var(--ink); height: 2px; }
+.drawer-label, .done-title { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.eyebrow { letter-spacing: .18em; color: var(--text-3); margin-bottom: .5rem; }
+.eyebrow::before { display: none; }
+
+/* Hero: the logo leads, centred over the garden (like the Bounce page) */
+.go-hero {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: clamp(5.5rem, 13vh, 8rem);
+}
+.go-inner {
+  max-width: 640px;
+  padding: 6.4rem clamp(1.3rem, 4vw, 2.6rem) clamp(1.5rem, 3vw, 2.2rem);
+  border-radius: 22px;
+}
+.go-mark {
+  top: -92px; right: auto; left: 50%;
+  width: 184px; height: 184px;
+  padding: 0;
+  transform: translateX(-50%);
+  background: #fff;
+  border: 0;
+  box-shadow: 0 18px 40px -18px rgba(20,20,20,.55), 0 2px 6px rgba(20,20,20,.12);
+  overflow: hidden;
+}
+.go-mark img { transform: scale(1.34); }
+.go-date {
+  font-size: clamp(2.3rem, 5.6vw, 3.5rem);
+  line-height: 1;
+  margin-top: 0;
+}
+.go-lede { margin: .8rem auto 0; max-width: none; }
+.go-info {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: .3rem 1.4rem;
+  margin-top: 1rem;
+  font-size: .95rem; font-weight: 700;
+}
+.go-info a { color: var(--text); text-underline-offset: 3px; }
+.go-info a:hover { color: var(--accent); }
+.go-info span { color: var(--text); }
+.go-cta-row { justify-content: center; }
+.go-cta-row .btn, .go-cta-row .btn-ghost { flex: 0 1 220px; }
+.go-join { max-width: 440px; margin-left: auto; margin-right: auto; }
+@media (max-width: 760px) {
+  .go-hero { padding-top: clamp(8rem, 24vh, 12rem); }
+  .go-mark { width: 150px; height: 150px; top: -75px; right: auto; }
+  .go-inner { padding-top: 5.4rem; }
+  .go-cta-row .btn, .go-cta-row .btn-ghost { flex: 1 1 100%; }
+}
