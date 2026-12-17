@@ -1446,3 +1446,35 @@ body[data-overlay="cart"] .shopify-buy-frame--cart {
   .gallery { grid-template-columns: 1fr; }
   .tile--wide { aspect-ratio: 4 / 3; }
 }
+
+/* ============================================================
+   GIFT CARDS (home page) — amounts link to Shopify checkout
+   ============================================================ */
+.gift-amounts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem;
+  margin-top: 1.2rem;
+}
+.gift-amt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  padding: 1.15rem .6rem 1rem;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-lg);
+  background: var(--glass-2);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.gift-amt:hover,
+.gift-amt:focus-visible { border-color: var(--accent-line); transform: translateY(-2px); }
+.gift-amt-val { font-size: 1.7rem; font-weight: 800; line-height: 1; }
+.gift-amt-cta { font-size: .82rem; font-weight: 700; color: var(--accent); }
+.gift-note { margin-top: 1rem; font-size: .88rem; color: var(--text-2); }
+.gift-note a { color: var(--accent); white-space: nowrap; }
+@media (max-width: 560px) {
+  .gift-amounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
