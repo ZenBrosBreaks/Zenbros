@@ -14,7 +14,6 @@
 
 const SENDER  = 'Zen Bros Breaks <noreply@zenbrosbreaks.com>';
 const REPLY   = '';                       // optional: set to a real inbox if you want replies
-const DEFAULT_AUDIENCE = '46bf7b2b-dcba-4f41-b2e1-a486acfda0c6';   // Resend audience "General" (the newsletter list)
 const SHOP    = 'https://zenbrosbreaks.com';
 
 exports.handler = async function (event) {
@@ -69,7 +68,17 @@ exports.handler = async function (event) {
 
   // Best-effort sync to the Resend Audience used for broadcasts.
   // Set RESEND_AUDIENCE_ID in Netlify env vars to enable; safe to skip otherwise.
-  const audienceId = process.env.RESEND_AUDIENCE_ID || DEFAULT_AUDIENCE;
+  let audienceId = process.env.RESEND_AUDIENCE_ID;
+  if (!audienceId) {
+    // No id configured: use the account's first audience (the newsletter list).
+    try {
+      const lres = await fetch('https://api.resend.com/audiences', { headers: headers });
+      const ldata = await lres.json();
+      audienceId = ldata && ldata.data && ldata.data[0] && ldata.data[0].id;
+    } catch (err) {
+      console.error('[welcome-email] Audience lookup threw:', err && err.message);
+    }
+  }
   if (audienceId) {
     try {
       const ares = await fetch('https://api.resend.com/audiences/' + audienceId + '/contacts', {
