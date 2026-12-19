@@ -1653,3 +1653,11 @@ h1, h2 {
   .go-inner { padding-top: 5.4rem; }
   .go-cta-row .btn, .go-cta-row .btn-ghost { flex: 1 1 100%; }
 }
+
+/* Hero logo circle removed (19 Dec): the card starts with the heading. */
+.go-mark { display: none; }
+.go-hero .go-inner { padding-top: clamp(1.8rem, 4vw, 2.6rem); }
+.go-hero { padding-top: clamp(3rem, 8vh, 5rem); }
+@media (max-width: 760px) {
+  .go-hero { padding-top: clamp(6rem, 20vh, 10rem); }
+}
