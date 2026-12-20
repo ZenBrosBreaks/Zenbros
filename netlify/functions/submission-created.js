@@ -12,8 +12,10 @@
    signup itself still lands in the Netlify Forms panel.
    ============================================================ */
 
-const SENDER  = 'Zen Bros Breaks <noreply@zenbrosbreaks.com>';
-const REPLY   = '';                       // optional: set to a real inbox if you want replies
+// Must be on a domain that is Verified in Resend (mail.zenbrosbreaks.com is;
+// the bare zenbrosbreaks.com is not, so sends from it are rejected).
+const SENDER  = 'Zen Bros Breaks <newsletter@mail.zenbrosbreaks.com>';
+const REPLY   = 'ben@zenbrosbreaks.com';  // replies ("unsubscribe") land in a real inbox
 const SHOP    = 'https://zenbrosbreaks.com';
 
 exports.handler = async function (event) {
