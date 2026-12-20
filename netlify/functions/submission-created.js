@@ -12,9 +12,10 @@
    signup itself still lands in the Netlify Forms panel.
    ============================================================ */
 
-// Must be on a domain that is Verified in Resend (mail.zenbrosbreaks.com is;
-// the bare zenbrosbreaks.com is not, so sends from it are rejected).
-const SENDER  = 'Zen Bros Breaks <newsletter@mail.zenbrosbreaks.com>';
+// Must be on a domain that is Verified in the Resend account that owns
+// RESEND_API_KEY (Netlify env var). 19 Dec 2026: that key is NOT from the
+// account the newsletters are sent from; mail.zenbrosbreaks.com is rejected there.
+const SENDER  = 'Zen Bros Breaks <noreply@zenbrosbreaks.com>';
 const REPLY   = 'ben@zenbrosbreaks.com';  // replies ("unsubscribe") land in a real inbox
 const SHOP    = 'https://zenbrosbreaks.com';
 
