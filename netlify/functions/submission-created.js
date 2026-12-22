@@ -13,9 +13,9 @@
    ============================================================ */
 
 // Must be on a domain that is Verified in the Resend account that owns
-// RESEND_API_KEY (Netlify env var). 19 Dec 2026: that key is NOT from the
-// account the newsletters are sent from; mail.zenbrosbreaks.com is rejected there.
-const SENDER  = 'Zen Bros Breaks <noreply@zenbrosbreaks.com>';
+// RESEND_API_KEY (Netlify env var). Since 21 Dec 2026 that key is from the
+// account the newsletters are sent from, where mail.zenbrosbreaks.com is verified.
+const SENDER  = 'Zen Bros Breaks <newsletter@mail.zenbrosbreaks.com>';
 const REPLY   = 'ben@zenbrosbreaks.com';  // replies ("unsubscribe") land in a real inbox
 const SHOP    = 'https://zenbrosbreaks.com';
 
@@ -71,17 +71,19 @@ exports.handler = async function (event) {
 
   // Best-effort sync to the Resend Audience used for broadcasts.
   // Set RESEND_AUDIENCE_ID in Netlify env vars to enable; safe to skip otherwise.
-  let audienceId = process.env.RESEND_AUDIENCE_ID;
-  if (!audienceId) {
-    // No id configured: use the account's first audience (the newsletter list).
-    try {
-      const lres = await fetch('https://api.resend.com/audiences', { headers: headers });
-      const ldata = await lres.json();
-      audienceId = ldata && ldata.data && ldata.data[0] && ldata.data[0].id;
-    } catch (err) {
-      console.error('[welcome-email] Audience lookup threw:', err && err.message);
-    }
+  // Ask the account that owns the key for its list, so the id can never
+  // point at a different Resend account than the key (that happened until
+  // 21 Dec 2026). The env id is only a fallback if the lookup fails.
+  let audienceId = '';
+  try {
+    const lres = await fetch('https://api.resend.com/audiences', { headers: headers });
+    const ldata = await lres.json();
+    audienceId = ldata && ldata.data && ldata.data[0] && ldata.data[0].id;
+    console.log('[welcome-email] Audience lookup status', lres.status, 'found=' + !!audienceId);
+  } catch (err) {
+    console.error('[welcome-email] Audience lookup threw:', err && err.message);
   }
+  if (!audienceId) audienceId = process.env.RESEND_AUDIENCE_ID;
   if (audienceId) {
     try {
       const ares = await fetch('https://api.resend.com/audiences/' + audienceId + '/contacts', {
